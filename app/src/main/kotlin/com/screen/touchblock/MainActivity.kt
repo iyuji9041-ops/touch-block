@@ -72,18 +72,18 @@ class MainActivity : Activity() {
         btnStop.alpha = 0f
         btnSettings.alpha = 0f
 
-        val interpolator = DecelerateInterpolator(1.5f)
-        tvTitle.animate().translationY(0f).alpha(1f).setDuration(500).setInterpolator(interpolator).start()
+        val entryInterpolator = DecelerateInterpolator(1.5f)
+        tvTitle.animate().translationY(0f).alpha(1f).setDuration(500).setInterpolator(entryInterpolator).start()
         statusView.animate().alpha(1f).setDuration(500).setStartDelay(80).start()
-        btnStart.animate().translationY(0f).alpha(1f).setDuration(500).setInterpolator(interpolator).setStartDelay(100).start()
-        btnStop.animate().translationY(0f).alpha(1f).setDuration(500).setInterpolator(interpolator).setStartDelay(150).start()
+        btnStart.animate().translationY(0f).alpha(1f).setDuration(500).setInterpolator(entryInterpolator).setStartDelay(100).start()
+        btnStop.animate().translationY(0f).alpha(1f).setDuration(500).setInterpolator(entryInterpolator).setStartDelay(150).start()
         btnSettings.animate().alpha(1f).setDuration(600).setStartDelay(200).start()
 
         // --- SPINNING GEAR ---
         spinAnim = ObjectAnimator.ofFloat(btnSettings, "rotation", 0f, 360f).apply {
             duration = 4000
             repeatCount = ObjectAnimator.INFINITE
-            interpolator = LinearInterpolator()
+            setInterpolator(LinearInterpolator())
             start()
         }
 
