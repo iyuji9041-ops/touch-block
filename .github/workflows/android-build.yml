@@ -3,9 +3,18 @@ name: Android Cloud Build
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional tag to publish a GitHub Release (e.g. v1.1.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -35,16 +44,42 @@ jobs:
       - name: Build Debug & Release APKs
         run: gradle assembleDebug assembleRelease --no-daemon --stacktrace
 
+      - name: Prepare Release APK Files
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk dist/TouchBlock-release.apk
+          cp app/build/outputs/apk/debug/*.apk dist/TouchBlock-debug.apk
+          ls -lh dist/
+
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: touch-block-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: dist/TouchBlock-debug.apk
           if-no-files-found: error
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
           name: touch-block-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: dist/TouchBlock-release.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.release_tag }}"
+          else
+            TAG="${{ github.ref_name }}"
+          fi
+          TITLE="Touch Block ${TAG}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/TouchBlock-release.apk dist/TouchBlock-debug.apk --clobber
+          else
+            gh release create "$TAG" dist/TouchBlock-release.apk dist/TouchBlock-debug.apk \
+              --title "$TITLE" \
+              --generate-notes
+          fi
