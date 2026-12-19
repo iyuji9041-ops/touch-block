@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:background="#121212">
+
+    <TextView
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:layout_margin="16dp"
+        android:padding="8dp"
+        android:layout_alignParentEnd="true"
+        android:textSize="32sp"
+        android:layout_alignParentTop="true"
+        android:id="@+id/btnSettings"
+        android:text="⚙️" />
+
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:padding="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:textSize="28sp"
+            android:textColor="#FFFFFF"
+            android:id="@+id/tvTitle"
+            android:text="Touch Blocker"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/glass_background"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:text="Status: Stopped"
+            android:textColor="#B0B0B0"
+            android:textSize="13sp" />
+
+        <Button
+            android:layout_height="60dp"
+            android:layout_width="250dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/glass_background"
+            android:textSize="16sp"
+            android:backgroundTint="@null"
+            android:textColor="#FFFFFF"
+            android:id="@+id/btnStart"
+            android:text="Start Floating Lock" />
+
+        <Button
+            android:layout_height="60dp"
+            android:layout_width="250dp"
+            android:background="@drawable/glass_background"
+            android:textSize="16sp"
+            android:backgroundTint="@null"
+            android:textColor="#FF5252"
+            android:id="@+id/btnStop"
+            android:text="Stop Service" />
+
+    </LinearLayout>
+
+</RelativeLayout>

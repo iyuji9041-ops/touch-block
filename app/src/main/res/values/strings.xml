@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Touch Block</string>
+    <string name="main_title">Touch Blocker</string>
+    <string name="main_description">Locks your touchscreen so accidental taps and swipes (while cleaning the screen, or in a child\'s hands) don\'t do anything.</string>
+    <string name="start_lock">Start Floating Lock</string>
+    <string name="stop_service">Stop Service</string>
+    <string name="chip_unlock">🔒 Unlock</string>
+</resources>
